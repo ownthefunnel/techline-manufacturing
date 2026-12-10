@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ownthefunnel.github.io/techline-manufacturing/sitemap.xml
