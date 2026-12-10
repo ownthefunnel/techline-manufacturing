@@ -72,7 +72,7 @@ nav a:hover{color:var(--paper)}
 .hero .copy{inset:auto var(--pad) clamp(44px,10vh,112px) var(--pad)}
 .tag{display:inline-flex;align-items:center;gap:10px;color:var(--paper)}
 .tag:before{content:"";width:28px;height:2px;background:var(--red)}
-h1{font-weight:900;font-variation-settings:"wdth" 125;font-size:min(calc((100vw - 2*var(--pad))/12.6),7rem);line-height:.86;letter-spacing:-.015em;text-transform:uppercase;margin:18px 0 22px}
+h1{font-weight:900;font-variation-settings:"wdth" 125;font-size:min(calc((100vw - 2*var(--pad))/12.6),7rem,10.5svh);line-height:.86;letter-spacing:-.015em;text-transform:uppercase;margin:18px 0 22px}
 h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
 h1 .r{color:var(--red)}
 h1 .big{font-size:1.5em}
@@ -146,10 +146,11 @@ p{color:#C6CBCF}
 @keyframes bob3d{0%,100%{transform:translateY(0) rotateZ(-.6deg)}50%{transform:translateY(-16px) rotateZ(.6deg)}}
 @keyframes floor{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.82);opacity:.55}}
 
-.hero .part{inset:9% 6% auto auto;width:min(31vw,480px);z-index:0}
+.hero .part{inset:13% 5% auto auto;width:min(21vw,320px);z-index:0}
 .hero .copy{z-index:2}
 .hero .part .halo{background:radial-gradient(closest-side,rgba(225,37,27,.22),rgba(225,37,27,.05) 60%,transparent)}
-@media (max-width:900px){.hero .part{display:none}}
+@media (max-width:900px),(max-height:620px){.hero .part{display:none}}
+@media (min-width:901px) and (min-height:621px){.hero .coords{display:none}}
 
 .stage{position:relative;aspect-ratio:1/1;display:grid}
 .stage .ring{position:absolute;inset:6%;border-radius:50%;border:1px solid var(--line);background:radial-gradient(closest-side,#1B2025,var(--ink) 80%)}
@@ -582,6 +583,7 @@ header.bar{will-change:transform}
       return;
     }
     G.registerPlugin(ST);
+    G.ticker.lagSmoothing(0);
     G.defaults({ease:'power3.out'});
     const $ = (q, r=document) => [...r.querySelectorAll(q)];
 
@@ -616,6 +618,7 @@ header.bar{will-change:transform}
         .fromTo('.hero .coords', {autoAlpha:0, x:20}, {autoAlpha:1, x:0, duration:.9}, 1.1)
         .from('.hero .part .float', {autoAlpha:0, scale:.6, rotationY:-70, rotationX:25, transformPerspective:1200, duration:1.6, ease:'expo.out'}, .7)
         .from('.ticker', {yPercent:100, autoAlpha:0, duration:.8}, 1.2);
+      setTimeout(() => { if (intro.progress() < 1) intro.progress(1); }, 3200);  // safety: never leave the hero hidden
 
       // HERO scroll-out: video pushes in, copy lifts away
       G.timeline({scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.6}})
