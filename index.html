@@ -321,7 +321,7 @@ header.bar{will-change:transform}
   <div class="layer media" data-speed="0.35">
     <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-veo-poster.webp" aria-hidden="true" tabindex="-1">
       <source src="assets/hero-veo-1080.mp4" type="video/mp4" media="(min-width: 900px)">
-      <source src="assets/hero-veo-720.mp4" type="video/mp4">
+      <source src="assets/hero-veo-m.mp4" type="video/mp4">
     </video>
   </div>
   <div class="layer shade"></div>
@@ -576,6 +576,25 @@ header.bar{will-change:transform}
   });
 
 
+  // Count-up facts (1988, 30+): plain JS so it runs on every phone, with or without GSAP.
+  // The real value is in the HTML; the count runs once in view and always ends on the exact value.
+  if (!rm.matches) document.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, from = +(el.dataset.from || 0), suf = el.dataset.suffix || '', final = end + suf;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1800;
+      el.textContent = from + suf;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 3);
+        el.textContent = (p < 1 ? Math.round(from + (end - from) * k) : end) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      setTimeout(() => { el.textContent = final; }, dur + 600);
+    }, {threshold: .5});
+    io.observe(el);
+  });
+
   // In-page links: smooth scroll in JS (CSS smooth scrolling fights ScrollTrigger's measuring)
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -704,20 +723,6 @@ header.bar{will-change:transform}
       G.set(rev, {autoAlpha:0, y:50});
       ST.batch(rev, {start:'top 88%', once:true, onEnter:b => G.to(b, {autoAlpha:1, y:0, duration:1.1, stagger:.12})});
 
-      // Count-up facts (1988, 30+). The real value is in the HTML; the count runs only once in view
-      // and is always forced to the exact final value, even if the browser is busy or the tab is hidden.
-      $('[data-count]').forEach(el => {
-        const end = +el.dataset.count, from = +(el.dataset.from || 0), suf = el.dataset.suffix || '', final = end + suf;
-        const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect();
-          const o = {v: from};
-          el.textContent = from + suf;
-          const tw = G.to(o, {v: end, duration: 1.8, delay: .2, ease: 'power3.out',
-            onUpdate: () => { el.textContent = Math.round(o.v) + suf; },
-            onComplete: () => { el.textContent = final; }});
-          setTimeout(() => { tw.progress(1); el.textContent = final; }, 2600);
-        }, {threshold: .6});
-        io.observe(el);
-      });
 
       // Headings wipe up from a mask
       $('section:not(.hero) h2').forEach(h => G.from(h, {clipPath:'inset(0 0 100% 0)', yPercent:30, duration:1.1, ease:'power4.out', scrollTrigger:{trigger:h, start:'top 88%', once:true}}));
