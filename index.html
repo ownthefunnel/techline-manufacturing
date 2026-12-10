@@ -250,7 +250,23 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
   footer{padding-bottom:110px}
 }
 
+/* GSAP mode: JS drives entrances, CSS fallbacks off */
+html.gs .reveal{opacity:1;transform:none;transition:none}
+html.gs .reveal-line>span,html.gs .fade-in,html.gs .ticker div{animation:none}
+html.gs .reveal-line>span{transform:none}
+html.gs .reveal-line .ch{display:inline-block;will-change:transform}
+html.gs .hero .copy h1,html.gs .hero .fade-in,html.gs .hero .coords{visibility:hidden}
+header.bar{will-change:transform}
+.services.hs{height:100vh;min-height:760px;padding-block:96px 48px;display:flex;flex-direction:column}
+.services.hs .cards{display:flex;width:max-content;margin-top:40px;flex:1 1 auto;min-height:0}
+.services.hs .card{flex:0 0 min(31vw,460px);overflow:hidden}
+.services.hs .card p{font-size:.9rem}
+.hs-progress{display:none}
+.services.hs .hs-progress{display:block;position:relative;height:2px;background:var(--line);margin-top:22px}
+.services.hs .hs-progress i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left}
+
 @media (prefers-reduced-motion:reduce){
+  html.gs .hero .copy h1,html.gs .hero .fade-in,html.gs .hero .coords{visibility:visible}
   html{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -259,6 +275,9 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
   .float .obj{transform:none!important}
 }
 </style>
+<script>document.documentElement.classList.add('gs')</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -390,6 +409,7 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
       <p>A CMM machine accurately measures parts up to 50 × 24 × 15 inches. Combined with ISO 9001:2015 standards, it keeps every part consistent and accurate.</p>
     </article>
   </div>
+  <div class="hs-progress" aria-hidden="true"><i></i></div>
 </section>
 
 <section class="projects" id="projects">
@@ -516,40 +536,171 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); }).observe(vid);
   sync();
 
-  // Reveal on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Transform-only parallax, three depths per scene (far / mid / near)
-  const items = [...document.querySelectorAll('[data-speed]')].map(el => ({el, s: +el.dataset.speed, host: el.closest('section')}));
-  let vh = innerHeight, ticking = false;
-  const update = () => {
-    ticking = false;
-    bar.classList.toggle('solid', scrollY > 40);
-    if (rm.matches) return;
-    const k = innerWidth < 640 ? 0.6 : 1;
-    for (const it of items) {
-      const r = it.host.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) continue;
-      const off = -(r.top + r.height / 2 - vh / 2) * it.s * k;
-      const base = it.el.classList.contains('near') && innerWidth >= 760 ? ' translateY(-50%)' : '';
-      it.el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)${base}`;
-    }
-  };
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', req, {passive: true});
-  addEventListener('resize', () => { vh = innerHeight; req(); });
-  update();
-
+  const fine=matchMedia('(pointer:fine)').matches;
   // Floating parts: pointer tilt (desktop) + gentle scroll-linked turn (all devices)
   const floats=[...document.querySelectorAll('[data-tilt]')];
-  const fine=matchMedia('(pointer:fine)').matches;
   if(fine) floats.forEach(f=>{
     f.addEventListener('pointermove',e=>{ if(rm.matches) return; const r=f.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; f.style.setProperty('--ry',(x*22).toFixed(2)+'deg'); f.style.setProperty('--rx',(-y*16).toFixed(2)+'deg'); });
     f.addEventListener('pointerleave',()=>{ f.style.setProperty('--ry','0deg'); f.style.setProperty('--rx','0deg'); });
   });
-  const spin=()=>{ if(rm.matches) return; for(const f of floats){ const r=f.getBoundingClientRect(); if(r.bottom<0||r.top>vh) continue; const p=(r.top+r.height/2)/vh-.5; f.style.setProperty('--sy',(p*-14).toFixed(2)+'deg'); } };
-  addEventListener('scroll',()=>requestAnimationFrame(spin),{passive:true}); spin();
+
+  let vh = innerHeight;
+  addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > 40), {passive:true});
+  bar.classList.toggle('solid', scrollY > 40);
+
+  const start = () => {
+    const G = window.gsap, ST = window.ScrollTrigger;
+    if (!G || !ST) {           // GSAP unavailable: hand-rolled motion fallback
+      document.documentElement.classList.remove('gs');
+      // Reveal on scroll
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      // Transform-only parallax, three depths per scene (far / mid / near)
+      const items = [...document.querySelectorAll('[data-speed]')].map(el => ({el, s: +el.dataset.speed, host: el.closest('section')}));
+      let vh = innerHeight, ticking = false;
+      const update = () => {
+        ticking = false;
+        bar.classList.toggle('solid', scrollY > 40);
+        if (rm.matches) return;
+        const k = innerWidth < 640 ? 0.6 : 1;
+        for (const it of items) {
+          const r = it.host.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) continue;
+          const off = -(r.top + r.height / 2 - vh / 2) * it.s * k;
+          const base = it.el.classList.contains('near') && innerWidth >= 760 ? ' translateY(-50%)' : '';
+          it.el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)${base}`;
+        }
+      };
+      const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', req, {passive: true});
+      addEventListener('resize', () => { vh = innerHeight; req(); });
+      update();
+
+      const spin=()=>{ if(rm.matches) return; for(const f of floats){ const r=f.getBoundingClientRect(); if(r.bottom<0||r.top>vh) continue; const p=(r.top+r.height/2)/vh-.5; f.style.setProperty('--sy',(p*-14).toFixed(2)+'deg'); } };
+      addEventListener('scroll',()=>requestAnimationFrame(spin),{passive:true}); spin();
+      return;
+    }
+    G.registerPlugin(ST);
+    G.defaults({ease:'power3.out'});
+    const $ = (q, r=document) => [...r.querySelectorAll(q)];
+
+    // Split hero title into characters (screen readers get the h1 label)
+    const h1 = document.querySelector('.hero h1');
+    h1.setAttribute('aria-label', 'Techline Manufacturing');
+    $('.reveal-line>span', h1).forEach(line => {
+      const walk = n => [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          [...c.textContent].forEach(ch => { const sp = document.createElement('span'); sp.className = 'ch'; sp.setAttribute('aria-hidden','true'); sp.textContent = ch; f.appendChild(sp); });
+          c.replaceWith(f);
+        } else walk(c);
+      });
+      walk(line);
+    });
+
+    const mm = G.matchMedia();
+    mm.add({desk:'(min-width:1100px)', tab:'(min-width:760px)', ok:'(prefers-reduced-motion: no-preference)'}, ctx => {
+      const {desk, tab, ok} = ctx.conditions;
+      if (!ok) { G.set('.hero .copy h1, .hero .fade-in, .hero .coords', {autoAlpha:1}); return; }
+      const k = tab ? 1 : 0.6;
+      let cleanup;
+
+      // HERO intro timeline
+      const intro = G.timeline({defaults:{duration:1.1}});
+      intro.from('.hero .media', {scale:1.18, autoAlpha:0, duration:1.8, ease:'power2.out'})
+        .from('header.bar', {yPercent:-100, duration:.9}, .2)
+        .set('.hero .copy h1', {autoAlpha:1}, .3)
+        .from('.hero h1 .ch', {yPercent:115, rotation:8, transformOrigin:'0% 100%', stagger:.028, duration:1}, .3)
+        .fromTo('.hero .fade-in', {autoAlpha:0, y:24}, {autoAlpha:1, y:0, stagger:.12, duration:.9}, .9)
+        .fromTo('.hero .coords', {autoAlpha:0, x:20}, {autoAlpha:1, x:0, duration:.9}, 1.1)
+        .from('.hero .part .float', {autoAlpha:0, scale:.6, rotationY:-70, rotationX:25, transformPerspective:1200, duration:1.6, ease:'expo.out'}, .7)
+        .from('.ticker', {yPercent:100, autoAlpha:0, duration:.8}, 1.2);
+
+      // HERO scroll-out: video pushes in, copy lifts away
+      G.timeline({scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.6}})
+        .to('.hero video', {scale:1.12, ease:'none'}, 0)
+        .to('.hero .copy', {y:-140*k, opacity:.1, ease:'none'}, 0)
+        .to('.hero .coords', {y:-80, opacity:0, ease:'none'}, 0);
+
+      // Header hides on scroll down, returns on scroll up
+      const hide = G.to('header.bar', {yPercent:-100, paused:true, duration:.4, ease:'power2.inOut'});
+      ST.create({start:300, end:'max', onUpdate:s => s.direction === 1 ? hide.play() : hide.reverse(), onLeaveBack:() => hide.reverse()});
+
+      // Ticker speeds up with scroll velocity
+      const tick = G.to('.ticker div', {xPercent:-50, duration:40, ease:'none', repeat:-1});
+      ST.create({onUpdate:s => { const v = Math.min(Math.abs(s.getVelocity())/250, 8); G.to(tick, {timeScale:(s.direction||1)*(1+v), duration:.2, overwrite:true}); G.to(tick, {timeScale:1, duration:1.2, delay:.25}); }});
+
+      // Parallax: 2-3 depths per scene, scrubbed
+      $('[data-speed]').forEach(el => {
+        if (tab && el.closest('.depth')) return;            // depth band is pinned below
+        const sp = +el.dataset.speed, host = el.closest('section');
+        const amt = () => (innerHeight/2 + host.offsetHeight/2) * sp * k;
+        G.fromTo(el, {y:() => -amt()}, {y:() => amt(), ease:'none', scrollTrigger:{trigger:host, start:'top bottom', end:'bottom top', scrub:true, invalidateOnRefresh:true}});
+      });
+
+      // Generic reveals
+      const rev = $('.reveal').filter(el => !el.classList.contains('pod') && !el.closest('.depth') && !el.closest('.cards'));
+      G.set(rev, {autoAlpha:0, y:50});
+      ST.batch(rev, {start:'top 88%', once:true, onEnter:b => G.to(b, {autoAlpha:1, y:0, duration:1.1, stagger:.12})});
+
+      // Headings wipe up from a mask
+      $('section:not(.hero) h2').forEach(h => G.from(h, {clipPath:'inset(0 0 100% 0)', yPercent:30, duration:1.1, ease:'power4.out', scrollTrigger:{trigger:h, start:'top 88%', once:true}}));
+
+      // Counters
+      $('.facts strong').forEach(el => {
+        const m = el.textContent.match(/^(\d+)(\+?)$/); if (!m) return;
+        const end = +m[1], from = end > 1000 ? end - 60 : 0, o = {v:from};
+        G.to(o, {v:end, duration:1.8, ease:'power2.out', snap:{v:1}, onUpdate:() => el.textContent = o.v + m[2], scrollTrigger:{trigger:el, start:'top 90%', once:true}});
+        el.textContent = from + m[2];
+      });
+
+      // Project pods tip up into place in batches
+      const pods = $('.pod');
+      G.set(pods, {autoAlpha:0, y:140, rotationX:-28, scale:.9, transformPerspective:1100, transformOrigin:'50% 100%'});
+      ST.batch(pods, {start:'top 92%', once:true, onEnter:b => G.to(b, {autoAlpha:1, y:0, rotationX:0, scale:1, duration:1.3, stagger:.14, ease:'expo.out'})});
+
+      // Floating parts turn as they pass through the viewport
+      $('[data-tilt]').forEach(f => G.fromTo(f, {'--sy':'9deg'}, {'--sy':'-9deg', ease:'none', scrollTrigger:{trigger:f, start:'top bottom', end:'bottom top', scrub:true}}));
+
+      // Capabilities
+      const cards = $('.cards .card');
+      if (desk) {
+        const sec = document.querySelector('.services'), track = sec.querySelector('.cards');
+        sec.classList.add('hs');
+        const dist = () => track.scrollWidth - (sec.clientWidth - parseFloat(getComputedStyle(sec).paddingLeft)*2);
+        const tl = G.timeline({scrollTrigger:{trigger:sec, start:'top top', end:() => '+=' + dist()*1.1, pin:true, scrub:.8, invalidateOnRefresh:true, anticipatePin:1}});
+        tl.to(track, {x:() => -dist(), ease:'none'}, 0)
+          .fromTo('.hs-progress i', {scaleX:0}, {scaleX:1, ease:'none'}, 0)
+          .to('.services .bgmark', {xPercent:-30, ease:'none'}, 0);
+        cards.forEach(c => tl.fromTo(c.querySelector('.cimg img'), {scale:1.25}, {scale:1, ease:'none'}, 0));
+        G.from(cards, {autoAlpha:0, x:120, stagger:.08, duration:1, scrollTrigger:{trigger:sec, start:'top 70%', once:true}});
+        cleanup = () => sec.classList.remove('hs');
+      } else {
+        G.set(cards, {autoAlpha:0, y:60, rotationX:-20, transformPerspective:900, transformOrigin:'50% 0%'});
+        ST.batch(cards, {start:'top 90%', once:true, onEnter:b => G.to(b, {autoAlpha:1, y:0, rotationX:0, duration:1, stagger:.1})});
+      }
+
+      // Quality band: pinned dolly through three depths (tablet/desktop)
+      if (tab) {
+        const d = G.timeline({scrollTrigger:{trigger:'.depth', start:'top top', end:'+=110%', pin:true, scrub:.8}});
+        d.fromTo('.depth .far', {scale:1.35}, {scale:1.02, ease:'none'}, 0)
+         .fromTo('.depth .mid svg', {scale:.45, rotation:-90, opacity:0}, {scale:1.25, rotation:0, opacity:.75, ease:'power1.out'}, 0)
+         .fromTo('.depth .near', {yPercent:-50, y:120, autoAlpha:0}, {yPercent:-50, y:0, autoAlpha:1, ease:'power2.out', duration:.6}, .15)
+         .fromTo('.depth blockquote em', {color:'#F0EEE9'}, {color:'#FF4A3D', duration:.3}, .55);
+      } else {
+        G.from('.depth .near', {autoAlpha:0, y:60, duration:1.1, scrollTrigger:{trigger:'.depth', start:'top 75%', once:true}});
+      }
+      return cleanup;
+    });
+
+    // Keep trigger positions true as fonts and lazy images settle
+    let rt; const refresh = () => { clearTimeout(rt); rt = setTimeout(() => ST.refresh(), 150); };
+    addEventListener('load', refresh);
+    document.fonts && document.fonts.ready.then(refresh);
+    $('img[loading="lazy"]').forEach(i => i.complete || i.addEventListener('load', refresh, {once:true}));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>
