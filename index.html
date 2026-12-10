@@ -35,7 +35,8 @@
   --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
+section[id]{scroll-margin-top:70px}
 body{background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--wide);overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit}
@@ -577,6 +578,17 @@ header.bar{will-change:transform}
     note.textContent = ok ? 'Online messages are not connected yet. Please call (647) 967-2627 or (416) 464-1572.' : 'Please fill in your name, a valid email and a message.';
   });
 
+
+  // In-page links: smooth scroll in JS (CSS smooth scrolling fights ScrollTrigger's measuring)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href'); const t = id.length > 1 && document.querySelector(id); if (!t) return;
+    e.preventDefault();
+    const y = t.getBoundingClientRect().top + scrollY - (id === '#top' ? 0 : 70);
+    scrollTo({top: y, behavior: rm.matches ? 'auto' : 'smooth'});
+    history.replaceState(null, '', id);
+  });
+
   // Video: play when visible, hold poster frame under reduced motion
   let heroVisible = true;
   const sync = () => { if (rm.matches || !heroVisible) vid.pause(); else vid.play().catch(()=>{}); };
@@ -630,6 +642,7 @@ header.bar{will-change:transform}
       return;
     }
     G.registerPlugin(ST);
+    ST.config({ignoreMobileResize:true});
     G.ticker.lagSmoothing(0);
     G.defaults({ease:'power3.out'});
     const $ = (q, r=document) => [...r.querySelectorAll(q)];
@@ -668,10 +681,11 @@ header.bar{will-change:transform}
       setTimeout(() => { if (intro.progress() < 1) intro.progress(1); }, 3200);  // safety: never leave the hero hidden
 
       // HERO scroll-out: video pushes in, copy lifts away
-      G.timeline({scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.6}})
-        .to('.hero video', {scale:1.12, ease:'none'}, 0)
-        .to('.hero .copy', {y:-140*k, opacity:.1, ease:'none'}, 0)
-        .to('.hero .coords', {y:-80, opacity:0, ease:'none'}, 0);
+      // (scrub:true + explicit start values: state always matches scroll position, never sticks)
+      G.timeline({scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true, invalidateOnRefresh:true}})
+        .fromTo('.hero video', {scale:1}, {scale:1.12, ease:'none', immediateRender:false}, 0)
+        .fromTo('.hero .copy', {y:0, opacity:1}, {y:-140*k, opacity:.1, ease:'none', immediateRender:false}, 0)
+        .fromTo('.hero .coords', {y:0, opacity:1}, {y:-80, opacity:0, ease:'none', immediateRender:false}, 0);
 
       // Header hides on scroll down, returns on scroll up
       const hide = G.to('header.bar', {yPercent:-100, paused:true, duration:.4, ease:'power2.inOut'});
