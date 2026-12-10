@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Techline Manufacturing","url":"https://techlinemfg.ca","telephone":"+1-647-967-2627","foundingDate":"1988","image":"https://ownthefunnel.github.io/techline-manufacturing/assets/og.jpg","address":{"@type":"PostalAddress","streetAddress":"50 Tiffield Rd, Unit 1 & 2","addressLocality":"Scarborough","addressRegion":"ON","postalCode":"M1V 5B7","addressCountry":"CA"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"1"},"knowsAbout":["CNC Milling","CNC Turning","Precision Grinding","Gear Cutting","Finish Plating","CMM Inspection"],"hasCredential":"ISO 9001:2015"}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Techline Manufacturing","url":"https://techlinemfg.ca","telephone":["+1-647-967-2627","+1-416-464-1572"],"foundingDate":"1988","image":"https://ownthefunnel.github.io/techline-manufacturing/assets/og.jpg","address":{"@type":"PostalAddress","streetAddress":"50 Tiffield Rd, Unit 1 & 2","addressLocality":"Scarborough","addressRegion":"ON","postalCode":"M1V 5B7","addressCountry":"CA"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"1"},"knowsAbout":["CNC Milling","CNC Turning","Precision Grinding","Gear Cutting","Finish Plating","CMM Inspection"],"hasCredential":"ISO 9001:2015"}
 </script>
 <style>
 :root{
@@ -166,7 +166,29 @@ p{color:#C6CBCF}
 .pod:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.35;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
 .pod figcaption{position:absolute;left:14px;bottom:12px;color:var(--mute)}
 .pod figcaption b{color:var(--red-2);font-weight:500}
-@media (max-width:760px){.pod{padding:22px 14px 54px}.pod figcaption{font-size:.62rem}.showcase{grid-template-columns:1fr 1fr}.showcase .col:nth-child(2){margin-top:50px}.showcase .col:nth-child(3){display:contents}}
+@media (max-width:760px){.pod{padding:22px 14px 20px}.showcase{grid-template-columns:1fr 1fr}.showcase .col:nth-child(2){margin-top:50px}.showcase .col:nth-child(3){display:contents}}
+
+
+/* values */
+.values{border-top:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.v{background:var(--ink);padding:34px 30px 38px}
+.v .num{color:var(--red-2);display:block;margin-bottom:22px}
+.v p{margin-top:12px;font-size:.96rem}
+.vfoot{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;margin-top:48px;max-width:1100px}
+.vfoot .proud{grid-column:1/-1;font-weight:800;font-variation-settings:"wdth" 118;text-transform:uppercase;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.05;color:var(--paper)}
+@media (max-width:900px){.vgrid,.vfoot{grid-template-columns:1fr}}
+.cimg{margin:-32px -28px 24px;aspect-ratio:16/9;overflow:hidden;background:#000}
+.cimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05) brightness(.85);transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .6s}
+.card:hover .cimg img{transform:scale(1.05);filter:none}
+.pod figcaption{position:static;margin-top:26px;color:var(--paper)}
+.pod figcaption .mono{color:var(--mute);font-size:.66rem}
+.pod figcaption b{color:var(--red-2);font-weight:500}
+.pod figcaption h3{font-size:1.02rem;margin-top:8px}
+.pod figcaption p{font-size:.86rem;margin-top:6px;color:var(--mute)}
+.pod{padding-bottom:26px}
+.pod.fade img{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+@media (max-width:760px){.pod figcaption p{display:none}.pod figcaption h3{font-size:.86rem}}
 
 /* depth band */
 .depth{height:min(90vh,800px);padding:0;overflow:hidden;isolation:isolate;background:var(--white)}
@@ -264,7 +286,7 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
   <div class="layer shade"></div>
   <div class="layer grid" data-speed="0.15"></div>
   <div class="layer part" data-speed="-0.18" aria-hidden="true">
-    <div class="float" data-tilt style="--dur:8s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f01-900.webp" srcset="assets/f01-480.webp 480w, assets/f01-900.webp 900w" sizes="40vw" alt="" width="900" height="836" fetchpriority="low"></div></div></div>
+    <div class="float" data-tilt style="--dur:8s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g11-900.webp" srcset="assets/g11-480.webp 480w, assets/g11-900.webp 900w" sizes="40vw" alt="" width="900" height="836" fetchpriority="low"></div></div></div>
   </div>
   <p class="coords mono layer" data-speed="-0.12">Est. 1988 · ISO 9001:2015<br><i>Scarborough · Ontario</i></p>
   <div class="copy layer" data-speed="-0.08">
@@ -279,16 +301,16 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
 </section>
 
 <div class="ticker mono" aria-hidden="true"><div>
-  <span>CNC Milling</span><em>◆</em><span>CNC Turning</span><em>◆</em><span>Precision Grinding</span><em>◆</em><span>Gear Cutting</span><em>◆</em><span>Finish Plating</span><em>◆</em><span>CMM Inspection</span><em>◆</em><span>ISO 9001:2015</span><em>◆</em><span>Since 1988</span><em>◆</em>
-  <span>CNC Milling</span><em>◆</em><span>CNC Turning</span><em>◆</em><span>Precision Grinding</span><em>◆</em><span>Gear Cutting</span><em>◆</em><span>Finish Plating</span><em>◆</em><span>CMM Inspection</span><em>◆</em><span>ISO 9001:2015</span><em>◆</em><span>Since 1988</span><em>◆</em>
+  <span>CNC Milling</span><em>◆</em><span>CNC Turning</span><em>◆</em><span>Precision Grinding</span><em>◆</em><span>Gear Cutting</span><em>◆</em><span>Finish Plating</span><em>◆</em><span>CMM Inspection</span><em>◆</em><span>ISO 9001:2015</span><em>◆</em><span>Since 1988</span><em>◆</em><span>Aerospace</span><em>◆</em><span>Military optics</span><em>◆</em><span>Oil &amp; gas drilling</span><em>◆</em><span>Electronics</span><em>◆</em><span>Telecommunications</span><em>◆</em>
+  <span>CNC Milling</span><em>◆</em><span>CNC Turning</span><em>◆</em><span>Precision Grinding</span><em>◆</em><span>Gear Cutting</span><em>◆</em><span>Finish Plating</span><em>◆</em><span>CMM Inspection</span><em>◆</em><span>ISO 9001:2015</span><em>◆</em><span>Since 1988</span><em>◆</em><span>Aerospace</span><em>◆</em><span>Military optics</span><em>◆</em><span>Oil &amp; gas drilling</span><em>◆</em><span>Electronics</span><em>◆</em><span>Telecommunications</span><em>◆</em>
 </div></div>
 
 <section class="about" id="about">
   <div class="text reveal">
     <p class="eyebrow mono">01 <b>/ Our story</b></p>
     <h2>Precision CNC machining since 1988.</h2>
-    <p>Techline Manufacturing offers high-precision CNC machining from its shop at 50 Tiffield Road in Scarborough. Since 1988, the team has helped customers reach their goals with production parts and prototypes, delivered on time.</p>
-    <p>The management team brings over 30 years of engineering and machining experience, backed by in-house quality procedures and ISO 9001:2015 certification.</p>
+    <p>Techline Manufacturing offers the highest quality of CNC machining services on the market today. Since 1988, we have provided superior service to our customers and have assisted them in achieving their goals. Our staff of experience and commitment to excellence have earned us the reputation as the best High Precision CNC Shop in the area!</p>
+    <p>Our staff is superbly trained, and our management team has over 30 years of engineering and machining experience. In-house quality procedures that are exhaustive and foolproof, plus our ISO 9001:2015 certification, give Techline the highest quality standards in the business.</p>
     <div class="facts">
       <div><strong>1988</strong><span class="mono">Established</span></div>
       <div><strong>ISO</strong><span class="mono">9001:2015</span></div>
@@ -297,9 +319,27 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
   </div>
   <div class="stage reveal">
     <div class="ring" aria-hidden="true"></div>
-    <div class="f-a" data-speed="0.05"><div class="float" data-tilt style="--dur:7s"><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f03-900.webp" srcset="assets/f03-480.webp 480w, assets/f03-900.webp 900w" sizes="(max-width:900px) 55vw, 28vw" alt="Machined aluminum bracket made by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="958"></div></div></div></div>
-    <div class="f-b" data-speed="-0.07"><div class="float" data-tilt style="--dur:6s;--delay:-2s"><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f05-900.webp" srcset="assets/f05-480.webp 480w, assets/f05-900.webp 900w" sizes="(max-width:900px) 48vw, 24vw" alt="Machined aluminum cylindrical housing made by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="825"></div></div></div></div>
+    <div class="f-a" data-speed="0.05"><div class="float" data-tilt style="--dur:7s"><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g02-900.webp" srcset="assets/g02-480.webp 480w, assets/g02-900.webp 900w" sizes="(max-width:900px) 55vw, 28vw" alt="6.5 x 6.5 x 2 inch aluminum corner block machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="958"></div></div></div></div>
+    <div class="f-b" data-speed="-0.07"><div class="float" data-tilt style="--dur:6s;--delay:-2s"><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g09-900.webp" srcset="assets/g09-480.webp 480w, assets/g09-900.webp 900w" sizes="(max-width:900px) 48vw, 24vw" alt="Steel housing gear box machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="825"></div></div></div></div>
     <span class="spec mono">50 Tiffield Rd · Units 1 &amp; 2</span>
+  </div>
+</section>
+
+
+<section class="values" id="values">
+  <div class="reveal">
+    <p class="eyebrow mono">02 <b>/ Our values</b></p>
+    <h2>Why customers choose Techline.</h2>
+  </div>
+  <div class="vgrid">
+    <article class="v reveal"><span class="mono num">V-01</span><h3>Leadership</h3><p>At Techline Manufacturing, you receive the kind of quality and service you expect from a leader. Our company is always evolving as the needs for our customers change and as new opportunities are created in the market. You can rest assured that, working with Techline Manufacturing, you will enjoy the latest services, technology and developments in the industry.</p></article>
+    <article class="v reveal"><span class="mono num">V-02</span><h3>Customer Relations</h3><p>At Techline Manufacturing, our highest priority is satisfied customers. You are important to us and you can expect us to go the extra mile for your business. Superior customer service is the hallmark of Techline Manufacturing.</p></article>
+    <article class="v reveal"><span class="mono num">V-03</span><h3>Quality</h3><p>Whether it's production parts or prototypes, Techline delivers quality components, on time, every time. That's because Techline's commitment to leading edge technology is second to none.</p></article>
+  </div>
+  <div class="vfoot reveal">
+    <p>Techline's commitment to the latest technology, plus the experience of its management and staff, adds up to the best possible price for you.</p>
+    <p>We service the best and most demanding companies anywhere. They come to us because of our quality products, our commitment to delivery dates, and our price.</p>
+    <p class="proud">We are proud to serve you and work hard to earn your business!</p>
   </div>
 </section>
 
@@ -307,7 +347,7 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
   <span class="bgmark layer" data-speed="0.18" aria-hidden="true">CNC</span>
   <div class="svc-head reveal">
     <div>
-      <p class="eyebrow mono">02 <b>/ Services</b></p>
+      <p class="eyebrow mono">03 <b>/ Services</b></p>
       <h2>Capabilities.</h2>
     </div>
     <p>From the first cut to final inspection, at any required volume.</p>
@@ -315,31 +355,37 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
   <div class="cards">
     <article class="card reveal">
       <div class="top"><span class="num mono">01</span><span class="spec mono">44 × 21 × 25 in</span></div>
+      <div class="cimg"><img src="assets/c1-760.webp" alt="CNC milling cutter machining metal" loading="lazy" decoding="async" width="760" height="495"></div>
       <h3>CNC Milling</h3>
       <p>CNC milling of parts up to 44 inches long by 21 inches wide by 25 inches high. A large selection of multi-axis CNC milling machines produces complex, high-precision parts at any required volume.</p>
     </article>
     <article class="card reveal">
       <div class="top"><span class="num mono">02</span><span class="spec mono">Ø 20 × 20 in</span></div>
+      <div class="cimg"><img src="assets/c2-760.webp" alt="CNC lathe turning a part" loading="lazy" decoding="async" width="760" height="495"></div>
       <h3>CNC Turning</h3>
       <p>CNC lathes and multi-axis mill-turn centres machine sizes up to 20 inches in diameter and 20 inches long. Bar feeding and live tooling deliver a high level of accuracy on the most complex parts.</p>
     </article>
     <article class="card reveal">
       <div class="top"><span class="num mono">03</span><span class="spec mono">±0.0005 in</span></div>
+      <div class="cimg"><img src="assets/c3-760.webp" alt="Surface grinder finishing a flat part" loading="lazy" decoding="async" width="760" height="495"></div>
       <h3>Precision Grinding</h3>
       <p>Surface grinders accommodate flat parts up to 19 L × 7 W × 11 H inches and grind to tight tolerances within five ten-thousandths (0.0005) of an inch, with mirror-like finishes.</p>
     </article>
     <article class="card reveal">
       <div class="top"><span class="num mono">04</span><span class="spec mono">Ø 36 × 18 in</span></div>
+      <div class="cimg"><img src="assets/c4-760.webp" alt="Gear cutting on a hobbing machine" loading="lazy" decoding="async" width="760" height="495"></div>
       <h3>Gear Cutting</h3>
       <p>Through a close partnership with a skilled gear manufacturing facility: sizes up to 36 inches in diameter and 18 inches long, with hob diameters up to 8 inches.</p>
     </article>
     <article class="card reveal">
       <div class="top"><span class="num mono">05</span><span class="spec mono">Finishing</span></div>
+      <div class="cimg"><img src="assets/c5-760.webp" alt="Machined parts with plated and chromate finishes" loading="lazy" decoding="async" width="760" height="495"></div>
       <h3>Finish Plating</h3>
       <p>Strong relationships with nearby finishing facilities (silver, nickel, cadmium, black oxide, passivation, chromate, anodizing and more) for any industry, without compromising quality.</p>
     </article>
     <article class="card reveal">
       <div class="top"><span class="num mono">06</span><span class="spec mono">50 × 24 × 15 in</span></div>
+      <div class="cimg"><img src="assets/c6-760.webp" alt="CMM probe measuring a machined part" loading="lazy" decoding="async" width="760" height="495"></div>
       <h3>CMM Inspection</h3>
       <p>A CMM machine accurately measures parts up to 50 × 24 × 15 inches. Combined with ISO 9001:2015 standards, it keeps every part consistent and accurate.</p>
     </article>
@@ -349,25 +395,36 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
 <section class="projects" id="projects">
   <div class="proj-head reveal">
     <div>
-      <p class="eyebrow mono">03 <b>/ Our projects</b></p>
-      <h2>Parts we’ve made.</h2>
+      <p class="eyebrow mono">04 <b>/ Our projects</b></p>
+      <h2>Our projects.</h2>
     </div>
-    <p style="max-width:40ch">Real parts machined by Techline Manufacturing, photographed from the company’s own project gallery. Hover or scroll to turn them.</p>
+    <p style="max-width:40ch">Parts machined by Techline for customers in aerospace, military optics, oil and gas drilling, electronics and telecommunications. Hover or scroll to turn them.</p>
   </div>
   <div class="showcase">
     <div class="col" data-speed="0">
-      <figure class="pod reveal"><div class="float" data-tilt style="--dur:7s;--delay:0s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f02-480.webp" srcset="assets/f02-480.webp 480w, assets/f02-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Complex milled aluminum housing" loading="lazy" decoding="async" width="900" height="1510"></div></div></div><figcaption class="mono"><b>P-01</b> Milled housing</figcaption></figure>
-      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6.5s;--delay:-3s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f07-480.webp" srcset="assets/f07-480.webp 480w, assets/f07-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Machined parts in brass, copper and plated finishes" loading="lazy" decoding="async" width="900" height="402"></div></div></div><figcaption class="mono"><b>P-02</b> Finished parts</figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6.0s;--delay:0.0s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g01-480.webp" srcset="assets/g01-480.webp 480w, assets/g01-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Various Steel Parts machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="278"></div></div></div><figcaption><span class="mono"><b>P-01</b> Steel · Mill-turned</span><h3>Various Steel Parts</h3><p>Various High Precision Steel Parts Mill-Turned in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:8.1s;--delay:-3.9s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g04-480.webp" srcset="assets/g04-480.webp 480w, assets/g04-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Plate machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="677"></div></div></div><figcaption><span class="mono"><b>P-04</b> Aerospace</span><h3>Aluminum Plate</h3><p>13" x 9.5" x 2.5" Aluminum Plate for a customer in the Aerospace industry, finished in clear chromate prior to paint. Manufactured in mid volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:7.9s;--delay:-4.1s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g08-480.webp" srcset="assets/g08-480.webp 480w, assets/g08-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Stainless Steel Valves machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="433"></div></div></div><figcaption><span class="mono"><b>P-08</b> Oil &amp; gas</span><h3>Stainless Steel Valves</h3><p>Various types of Stainless Steel Valves for a customer in the Oil and Gas Drilling Systems industry, manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6.3s;--delay:-1.7s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g10-480.webp" srcset="assets/g10-480.webp 480w, assets/g10-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Microwave Housing machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="666"></div></div></div><figcaption><span class="mono"><b>P-10</b> Electronics</span><h3>Aluminum Microwave Housing</h3><p>4" x 2.5" x 0.75" Aluminum Microwave Housings, left and right as shown, for a customer in the Electronics industry, finished in nickel silver plating. Manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:8.4s;--delay:-0.6s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g13-480.webp" srcset="assets/g13-480.webp 480w, assets/g13-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="One-Hit Mill-Turn Aluminum Cartridge machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="479"></div></div></div><figcaption><span class="mono"><b>P-13</b> Mill-turned</span><h3>One-Hit Mill-Turn Aluminum Cartridge</h3><p>Manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:7.5s;--delay:-4.5s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g16-480.webp" srcset="assets/g16-480.webp 480w, assets/g16-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Spools machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="562"></div></div></div><figcaption><span class="mono"><b>P-16</b> Aluminum</span><h3>Aluminum Spools</h3><p>Manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal fade"><div class="float" data-tilt style="--dur:6.6s;--delay:-3.4s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g19-480.webp" srcset="assets/g19-480.webp 480w, assets/g19-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Heat Sink machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="819"></div></div></div><figcaption><span class="mono"><b>P-19</b> Telecom</span><h3>Aluminum Heat Sink</h3><p>18" x 18" x 2" Aluminum Heat Sink for a customer in the Telecommunications industry, finished in yellow chromate. Manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
     </div>
     <div class="col" data-speed="-0.07">
-      <figure class="pod reveal"><div class="float" data-tilt style="--dur:7.5s;--delay:-1s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f06-480.webp" srcset="assets/f06-480.webp 480w, assets/f06-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Pair of machined aluminum blocks with bored ports" loading="lazy" decoding="async" width="900" height="433"></div></div></div><figcaption class="mono"><b>P-03</b> Port blocks</figcaption></figure>
-      <figure class="pod reveal"><div class="float" data-tilt style="--dur:8s;--delay:-4s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f10-480.webp" srcset="assets/f10-480.webp 480w, assets/f10-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Machined aluminum plates with milled pockets" loading="lazy" decoding="async" width="900" height="666"></div></div></div><figcaption class="mono"><b>P-04</b> Milled plates</figcaption></figure>
-      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6s;--delay:-2s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f12-480.webp" srcset="assets/f12-480.webp 480w, assets/f12-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Long machined aluminum arm" loading="lazy" decoding="async" width="900" height="410"></div></div></div><figcaption class="mono"><b>P-05</b> Machined arm</figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6.7s;--delay:-1.3s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g02-480.webp" srcset="assets/g02-480.webp 480w, assets/g02-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Corner Block machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="958"></div></div></div><figcaption><span class="mono"><b>P-02</b> Aerospace</span><h3>Aluminum Corner Block</h3><p>6.5" x 6.5" x 2" Aluminum Corner Block for a customer in the Aerospace industry, finished in clear chromate prior to paint. Manufactured in mid volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6.5s;--delay:-1.5s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g06-480.webp" srcset="assets/g06-480.webp 480w, assets/g06-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Structural Component machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="410"></div></div></div><figcaption><span class="mono"><b>P-06</b> Aerospace</span><h3>Aluminum Structural Component</h3><p>13" x 2" x 1" Aluminum Structural Component for a customer in the Aerospace industry, finished in clear chromate prior to paint. Manufactured in mid volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:8.6s;--delay:-0.4s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g09-480.webp" srcset="assets/g09-480.webp 480w, assets/g09-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Steel Housing Gear Box machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="825"></div></div></div><figcaption><span class="mono"><b>P-09</b> Oil &amp; gas</span><h3>Steel Housing Gear Box</h3><p>Ø3" x 5" Steel Housing Gear Box for a customer in the Oil and Gas Drilling Systems industry, manufactured in mid volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal fade"><div class="float" data-tilt style="--dur:7.7s;--delay:-4.3s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g12-480.webp" srcset="assets/g12-480.webp 480w, assets/g12-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Stainless Steel Valves and Flanges machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="691"></div></div></div><figcaption><span class="mono"><b>P-12</b> Oil &amp; gas</span><h3>Stainless Steel Valves and Flanges</h3><p>Various types of Stainless Steel Valves and Flanges for a customer in the Oil and Gas Drilling Systems industry, manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6.1s;--delay:-1.9s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g14-480.webp" srcset="assets/g14-480.webp 480w, assets/g14-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Various-Sized Handguards machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="391"></div></div></div><figcaption><span class="mono"><b>P-14</b> Military</span><h3>Various-Sized Handguards</h3><p>Manufactured for a customer in the Military industry, in high volume from extrusion while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:8.2s;--delay:-0.8s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g17-480.webp" srcset="assets/g17-480.webp 480w, assets/g17-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Small Aluminum Parts machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="446"></div></div></div><figcaption><span class="mono"><b>P-17</b> Aluminum</span><h3>Small Aluminum Parts</h3><p>Manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
     </div>
     <div class="col" data-speed="0.05">
-      <figure class="pod reveal"><div class="float" data-tilt style="--dur:7s;--delay:-5s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f04-480.webp" srcset="assets/f04-480.webp 480w, assets/f04-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Machined aluminum angled tray" loading="lazy" decoding="async" width="900" height="677"></div></div></div><figcaption class="mono"><b>P-06</b> Angled tray</figcaption></figure>
-      <figure class="pod reveal"><div class="float" data-tilt style="--dur:8.5s;--delay:-1.5s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f08-480.webp" srcset="assets/f08-480.webp 480w, assets/f08-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Large turned aluminum discs" loading="lazy" decoding="async" width="900" height="562"></div></div></div><figcaption class="mono"><b>P-07</b> Turned discs</figcaption></figure>
-      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6.8s;--delay:-3.5s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/f09-480.webp" srcset="assets/f09-480.webp 480w, assets/f09-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Machined housings with black anodized finish" loading="lazy" decoding="async" width="900" height="446"></div></div></div><figcaption class="mono"><b>P-08</b> Housings</figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:7.4s;--delay:-2.6s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g03-480.webp" srcset="assets/g03-480.webp 480w, assets/g03-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="One-Hit Mill-Turned Parts machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="297"></div></div></div><figcaption><span class="mono"><b>P-03</b> Mill-turned</span><h3>One-Hit Mill-Turned Parts</h3><p>Various High Precision Mill-Turned parts manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:8.8s;--delay:-0.2s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g05-480.webp" srcset="assets/g05-480.webp 480w, assets/g05-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Various Aluminum Parts machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="353"></div></div></div><figcaption><span class="mono"><b>P-05</b> Electronics</span><h3>Various Aluminum Parts</h3><p>Various High Precision Aluminum Parts for a customer in the Electronics industry, manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:7.2s;--delay:-2.8s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g07-480.webp" srcset="assets/g07-480.webp 480w, assets/g07-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Optics Housing machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="1510"></div></div></div><figcaption><span class="mono"><b>P-07</b> Military optics</span><h3>Aluminum Optics Housing</h3><p>6" x 3" x 2" Aluminum Optics Housing machined from casting for a customer in the Military Optics industry, manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:7.0s;--delay:-3.0s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g11-480.webp" srcset="assets/g11-480.webp 480w, assets/g11-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Optics Housing machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="836"></div></div></div><figcaption><span class="mono"><b>P-11</b> Military optics</span><h3>Aluminum Optics Housing</h3><p>Ø1.5" x 3" Aluminum Optics Housing for a customer in the Military Optics industry, manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:6.8s;--delay:-3.2s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g15-480.webp" srcset="assets/g15-480.webp 480w, assets/g15-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Various Small Aluminum Parts machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="350"></div></div></div><figcaption><span class="mono"><b>P-15</b> Aluminum</span><h3>Various Small Aluminum Parts</h3><p>Various High Precision Intricate Aluminum Parts manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
+      <figure class="pod reveal"><div class="float" data-tilt style="--dur:8.9s;--delay:-2.1s"><div class="halo"></div><div class="floor"></div><div class="obj"><div class="bob"><img src="assets/g18-480.webp" srcset="assets/g18-480.webp 480w, assets/g18-900.webp 900w" sizes="(max-width:760px) 44vw, 30vw" alt="Aluminum Filter Housing machined by Techline Manufacturing" loading="lazy" decoding="async" width="900" height="948"></div></div></div><figcaption><span class="mono"><b>P-18</b> Telecom</span><h3>Aluminum Filter Housing</h3><p>19" x 15" x 2" Aluminum Filter Housing for a customer in the Telecommunications industry, finished in silver plating. Manufactured in high volume while maintaining high quality and tight tolerances.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -379,7 +436,7 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
     <svg viewBox="0 0 700 520" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="350" cy="260" r="200"/><circle cx="350" cy="260" r="140" stroke-dasharray="4 8"/><circle cx="350" cy="260" r="36"/><path d="M110 260h480M350 20v480"/><path d="M540 70h130v60"/><text x="546" y="60" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="13">±0.0005"</text></svg>
   </div>
   <div class="near layer reveal" data-speed="-0.06">
-    <p class="eyebrow mono">04 <b>/ Quality</b></p>
+    <p class="eyebrow mono">05 <b>/ Quality</b></p>
     <blockquote>On time, <em>every time.</em></blockquote>
     <p>Whether it’s production parts or prototypes, Techline delivers quality components, backed by exhaustive in-house quality procedures and ISO 9001:2015 certification.</p>
   </div>
@@ -387,7 +444,7 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
 
 <section class="reviews" id="reviews">
   <div class="reveal">
-    <p class="eyebrow mono">05 <b>/ Reviews</b></p>
+    <p class="eyebrow mono">06 <b>/ Reviews</b></p>
     <h2>Rated 5.0 on Google.</h2>
     <div class="score"><strong>5.0</strong>
       <div><div class="stars" role="img" aria-label="5 out of 5 stars">
@@ -406,12 +463,12 @@ footer{padding:clamp(56px,8vw,96px) var(--pad) 36px;border-top:1px solid var(--l
 
 <section class="visit" id="visit">
   <div class="reveal">
-    <p class="eyebrow mono">06 <b>/ Hours &amp; location</b></p>
+    <p class="eyebrow mono">07 <b>/ Hours &amp; location</b></p>
     <h2>Visit the shop.</h2>
     <dl>
       <div><dt class="mono">Hours</dt><dd><span class="open">Open today · Closes 8 p.m.</span></dd><p style="margin-top:6px;font-size:.9rem">Please call ahead to confirm hours for your visit.</p></div>
       <div><dt class="mono">Address</dt><dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Techline+Manufacturing%2C+50+Tiffield+Rd%2C+Scarborough%2C+ON+M1V+5B7" target="_blank" rel="noopener">50 Tiffield Rd, Units 1 &amp; 2<br>Scarborough, ON M1V 5B7</a></dd></div>
-      <div><dt class="mono">Phone</dt><dd><a href="tel:+16479672627">(647) 967-2627</a></dd></div>
+      <div><dt class="mono">Phone</dt><dd><a href="tel:+16479672627">(647) 967-2627</a><br><a href="tel:+14164641572">(416) 464-1572</a></dd></div>
     </dl>
   </div>
   <a class="mapcard" href="https://www.google.com/maps/dir/?api=1&amp;destination=Techline+Manufacturing%2C+50+Tiffield+Rd%2C+Scarborough%2C+ON+M1V+5B7" target="_blank" rel="noopener" aria-label="Open directions to 50 Tiffield Rd in Google Maps">
