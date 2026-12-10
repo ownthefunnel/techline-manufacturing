@@ -385,7 +385,7 @@ header.bar{will-change:transform}
       <p>CNC lathes and multi-axis mill-turn centres machine sizes up to 20 inches in diameter and 20 inches long. Bar feeding and live tooling deliver a high level of accuracy on the most complex parts.</p>
     </article>
     <article class="card reveal">
-      <div class="top"><span class="num mono">03</span><span class="spec mono">±0.0005 in</span></div>
+      <div class="top"><span class="num mono">03</span><span class="spec mono">0.0005 in</span></div>
       <div class="cimg"><img src="assets/c3-760.webp" alt="Surface grinder finishing a flat part" loading="lazy" decoding="async" width="760" height="495"></div>
       <h3>Precision Grinding</h3>
       <p>Surface grinders accommodate flat parts up to 19 L × 7 W × 11 H inches and grind to tight tolerances within five ten-thousandths (0.0005) of an inch, with mirror-like finishes.</p>
@@ -453,7 +453,7 @@ header.bar{will-change:transform}
   <div class="layer far" data-speed="0.28" aria-hidden="true"><img src="assets/p02-1400.webp" srcset="assets/p02-700.webp 700w, assets/p02-1400.webp 1400w" sizes="100vw" alt="" loading="lazy" decoding="async" width="1400" height="1108"></div>
   <div class="layer veil"></div>
   <div class="layer mid" data-speed="0.12" aria-hidden="true">
-    <svg viewBox="0 0 700 520" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="350" cy="260" r="200"/><circle cx="350" cy="260" r="140" stroke-dasharray="4 8"/><circle cx="350" cy="260" r="36"/><path d="M110 260h480M350 20v480"/><path d="M540 70h130v60"/><text x="546" y="60" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="13">±0.0005"</text></svg>
+    <svg viewBox="0 0 700 520" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="350" cy="260" r="200"/><circle cx="350" cy="260" r="140" stroke-dasharray="4 8"/><circle cx="350" cy="260" r="36"/><path d="M110 260h480M350 20v480"/><path d="M540 70h130v60"/><text x="546" y="60" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="13">0.0005"</text></svg>
   </div>
   <div class="near layer reveal" data-speed="-0.06">
     <p class="eyebrow mono">05 <b>/ Quality</b></p>
@@ -486,7 +486,7 @@ header.bar{will-change:transform}
     <p class="eyebrow mono">07 <b>/ Hours &amp; location</b></p>
     <h2>Visit the shop.</h2>
     <dl>
-      <div><dt class="mono">Hours</dt><dd><span class="open">Open today · Closes 8 p.m.</span></dd><p style="margin-top:6px;font-size:.9rem">Please call ahead to confirm hours for your visit.</p></div>
+      <div><dt class="mono">Hours</dt><dd><span class="open">Closes at 8 p.m. (per Google)</span></dd><p style="margin-top:6px;font-size:.9rem">Please call ahead to confirm hours for your visit.</p></div>
       <div><dt class="mono">Address</dt><dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Techline+Manufacturing%2C+50+Tiffield+Rd%2C+Scarborough%2C+ON+M1V+5B7" target="_blank" rel="noopener">50 Tiffield Rd, Units 1 &amp; 2<br>Scarborough, ON M1V 5B7</a></dd></div>
       <div><dt class="mono">Phone</dt><dd><a href="tel:+16479672627">(647) 967-2627</a><br><a href="tel:+14164641572">(416) 464-1572</a></dd></div>
     </dl>
@@ -646,14 +646,6 @@ header.bar{will-change:transform}
 
       // Headings wipe up from a mask
       $('section:not(.hero) h2').forEach(h => G.from(h, {clipPath:'inset(0 0 100% 0)', yPercent:30, duration:1.1, ease:'power4.out', scrollTrigger:{trigger:h, start:'top 88%', once:true}}));
-
-      // Counters
-      $('.facts strong').forEach(el => {
-        const m = el.textContent.match(/^(\d+)(\+?)$/); if (!m) return;
-        const end = +m[1], from = end > 1000 ? end - 60 : 0, o = {v:from};
-        G.to(o, {v:end, duration:1.8, ease:'power2.out', snap:{v:1}, onUpdate:() => el.textContent = o.v + m[2], scrollTrigger:{trigger:el, start:'top 90%', once:true}});
-        el.textContent = from + m[2];
-      });
 
       // Project pods tip up into place in batches
       const pods = $('.pod');
