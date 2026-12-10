@@ -104,13 +104,36 @@
     history.replaceState(null, '', id);
   });
 
-  // Hero video: play when visible, hold poster under reduced motion
+  // Hero video: start reliably on phones, retry until it plays, pause off-screen
   if (vid) {
-    let heroVisible = true;
-    const sync = () => { if (rm.matches || !heroVisible) vid.pause(); else vid.play().catch(()=>{}); };
-    rm.addEventListener('change', sync);
-    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); }).observe(vid);
-    sync();
+    let heroVisible = true, kicked = false;
+    vid.muted = true; vid.defaultMuted = true; vid.playsInline = true;
+    vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.setAttribute('webkit-playsinline', '');
+    vid.preload = 'auto';
+    const want = () => heroVisible && !rm.matches && document.visibilityState === 'visible';
+    const tryPlay = () => {
+      if (!want()) { if (!vid.paused) vid.pause(); return; }
+      if (vid.paused) { const p = vid.play(); if (p && p.catch) p.catch(() => {}); }
+    };
+    // Retry on every sign of readiness, and when the page is shown again (Back button, tab switch)
+    ['loadedmetadata', 'loadeddata', 'canplay', 'stalled', 'suspend'].forEach(ev => vid.addEventListener(ev, tryPlay));
+    window.addEventListener('pageshow', tryPlay);
+    window.addEventListener('focus', tryPlay);
+    document.addEventListener('visibilitychange', tryPlay);
+    // Phones that block autoplay (e.g. Low Power Mode) start on the first touch or scroll
+    const onGesture = () => { tryPlay(); if (!vid.paused) ['touchstart', 'pointerdown', 'scroll'].forEach(ev => removeEventListener(ev, onGesture)); };
+    ['touchstart', 'pointerdown', 'scroll'].forEach(ev => addEventListener(ev, onGesture, {passive: true}));
+    // Watchdog: if nothing is playing after a few seconds, reload the video once and try again
+    const check = () => {
+      if (!want() || (!vid.paused && vid.currentTime > 0)) return;
+      if (!kicked && vid.readyState < 2) { kicked = true; vid.load(); }
+      tryPlay();
+    };
+    [1500, 4000, 8000].forEach(t => setTimeout(check, t));
+    rm.addEventListener('change', tryPlay);
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; tryPlay(); }).observe(vid);
+    if (vid.readyState === 0 && vid.networkState === 3) vid.load();   // no source picked yet: load now
+    tryPlay();
   }
 
   // Floating parts: pointer tilt on desktop
@@ -180,7 +203,7 @@
       if (h1) {
         // HOME HERO intro
         const intro = G.timeline({defaults:{duration:1.1}});
-        intro.from('.hero .media', {scale:1.18, autoAlpha:0, duration:1.8, ease:'power2.out'})
+        intro.from('.hero .media', {scale:1.18, duration:1.8, ease:'power2.out'})
           .from('header.bar', {yPercent:-100, duration:.9}, .2)
           .set('.hero .copy h1', {autoAlpha:1}, .3)
           .from('.hero h1 .ch', {yPercent:115, rotation:8, transformOrigin:'0% 100%', stagger:.028, duration:1}, .3)
