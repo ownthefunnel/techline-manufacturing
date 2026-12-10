@@ -577,22 +577,27 @@ header.bar{will-change:transform}
 
 
   // Count-up facts (1988, 30+): plain JS so it runs on every phone, with or without GSAP.
-  // The real value is in the HTML; the count runs once in view and always ends on the exact value.
-  if (!rm.matches) document.querySelectorAll('[data-count]').forEach(el => {
+  // Starts once the row is well inside the screen and replays each time it comes back into view,
+  // so a fast flick-scroll on a phone can't make it run unseen. Always ends on the exact value.
+  document.querySelectorAll('[data-count]').forEach(el => {
     const end = +el.dataset.count, from = +(el.dataset.from || 0), suf = el.dataset.suffix || '', final = end + suf;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; io.disconnect();
-      const t0 = performance.now(), dur = 1800;
+    let run = 0, armed = true;
+    const go = () => {
+      const id = ++run, t0 = performance.now(), dur = 1800;
       el.textContent = from + suf;
-      const step = now => {
-        const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 3);
+      const step = () => {
+        if (id !== run) return;
+        const p = Math.min(1, Math.max(0, (performance.now() - t0) / dur)), k = 1 - Math.pow(1 - p, 3);
         el.textContent = (p < 1 ? Math.round(from + (end - from) * k) : end) + suf;
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
-      setTimeout(() => { el.textContent = final; }, dur + 600);
-    }, {threshold: .5});
-    io.observe(el);
+      setTimeout(() => { if (id === run) el.textContent = final; }, dur + 600);
+    };
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && armed) { armed = false; go(); }
+      else if (!e.isIntersecting) { armed = true; run++; el.textContent = final; }
+    }), {threshold: 1, rootMargin: '0px 0px -15% 0px'}).observe(el);
   });
 
   // In-page links: smooth scroll in JS (CSS smooth scrolling fights ScrollTrigger's measuring)
